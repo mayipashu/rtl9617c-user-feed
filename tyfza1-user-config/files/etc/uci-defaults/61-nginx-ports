@@ -1,0 +1,15 @@
+#!/bin/sh
+# nginx-full 默认绑 80/443，会与 uhttpd(LuCI) 冲突；移到 8080/8443。
+[ -f /etc/config/nginx ] || exit 0
+uci -q get nginx._lan >/dev/null || exit 0
+uci -q delete nginx._lan.listen
+uci -q add_list nginx._lan.listen='8443 ssl default_server'
+uci -q add_list nginx._lan.listen='[::]:8443 ssl default_server'
+if uci -q get nginx._redirect2ssl >/dev/null; then
+	uci -q delete nginx._redirect2ssl.listen
+	uci -q add_list nginx._redirect2ssl.listen='8080'
+	uci -q add_list nginx._redirect2ssl.listen='[::]:8080'
+	uci -q set nginx._redirect2ssl.return='302 https://$host:8443$request_uri'
+fi
+uci commit nginx
+exit 0
