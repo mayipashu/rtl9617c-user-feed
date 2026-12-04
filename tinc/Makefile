@@ -59,7 +59,8 @@ MESON_ARGS += \
 	-Ddocs=disabled \
 	-Dtests=disabled \
 	-Dminiupnpc=disabled \
-	-Dsystemd=disabled
+	-Dsystemd=disabled \
+	-Dlz4=disabled
 
 define Package/tinc/install
 	$(INSTALL_DIR) $(1)/usr/sbin
