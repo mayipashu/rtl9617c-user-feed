@@ -17,7 +17,7 @@ PKG_MAINTAINER:=tinc-one contributors
 # top-level tinc-<ref>/ directory; point PKG_BUILD_DIR at it exactly like the
 # rtp2httpd package does.  The fork needs autoreconf because git does not track
 # the generated configure script.
-PKG_SOURCE_REF:=91a118aaef59769ab07e01f9f1f1f6414e0029d2
+PKG_SOURCE_REF:=7de8843974a7ecfa87abb531558acceeeb5cd2bb
 PKG_SOURCE:=tinc-$(PKG_SOURCE_REF).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/mayipashu/tinc/tar.gz/$(PKG_SOURCE_REF)?
 PKG_HASH:=skip
