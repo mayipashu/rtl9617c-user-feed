@@ -56,6 +56,11 @@ define Build/Prepare
 	# The fork derives its version from `git describe`, which is unavailable
 	# from a codeload archive; pin AC_INIT to a fixed version before autoreconf.
 	sed -i 's/^AC_INIT(.*/AC_INIT([tinc], [1.1pre18])/' $(PKG_BUILD_DIR)/configure.ac
+	# The fork's autotools (restored for Android) has a broken PACKED fallback:
+	# the non-GCC branch emits only a warning and never defines PACKED, so
+	# PACKED(struct ...) in sptps.h fails to compile.  gcc supports __packed__;
+	# force the attribute branch unconditionally.
+	sed -i 's/#if defined(HAVE_ATTR_PACKED) || defined(__GNUC__)/#if 1/' $(PKG_BUILD_DIR)/src/have.h
 	cd $(PKG_BUILD_DIR) && autoreconf -f -i
 endef
 
