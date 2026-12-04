@@ -31,15 +31,15 @@ PKG_CPE_ID:=cpe:/a:tinc-vpn:tinc
 PKG_INSTALL:=1
 PKG_BUILD_PARALLEL:=1
 
-PKG_CONFIG_DEPENDS:=zlib lzo openssl
-PKG_BUILD_DEPENDS:=autoconf automake libtool zlib lzo openssl
+PKG_CONFIG_DEPENDS:=zlib lzo
+PKG_BUILD_DEPENDS:=autoconf automake libtool zlib lzo
 
 include $(INCLUDE_DIR)/package.mk
 
 define Package/tinc
   SECTION:=net
   CATEGORY:=Network
-  DEPENDS:=+kmod-tun +liblzo +libopenssl +librt +zlib
+  DEPENDS:=+kmod-tun +liblzo +librt +zlib
   TITLE:=VPN tunneling daemon (mayipashu fork)
   URL:=https://github.com/mayipashu/tinc
   SUBMENU:=VPN
@@ -63,6 +63,7 @@ CONFIGURE_ARGS += \
 	--with-kernel="$(LINUX_DIR)" \
 	--disable-curses \
 	--disable-readline \
+	--disable-legacy-protocol \
 	--with-lzo-include="$(STAGING_DIR)/usr/include/lzo" \
 	--with-zlib="$(STAGING_DIR)/usr"
 
