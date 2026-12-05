@@ -1,7 +1,8 @@
-# FileBrowser — prebuilt arm64 binary v2.43.0
+# FileBrowser — prebuilt binary v2.43.0
 # Cannot compile from source on OpenWrt: the upstream build needs Go + pnpm
-# (node-pnpm is not in the official feed). We ship the official release binary
-# for linux/arm64 (aarch64), matching TYFZA1's Cortex-A55.
+# (node-pnpm is not in the official feed). We ship the official release binary:
+#   - linux/arm64 (aarch64) for TYFZA1's Cortex-A55
+#   - linux/armv7 for HL202's Cortex-A7
 
 include $(TOPDIR)/rules.mk
 
@@ -12,22 +13,28 @@ PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
 PKG_MAINTAINER:=FileBrowser contributors
 
-PKG_SOURCE:=linux-arm64-filebrowser.tar.gz
+ifeq ($(ARCH),aarch64)
+  PKG_SOURCE:=linux-arm64-filebrowser.tar.gz
+  PKG_HASH:=8d854adca14cf8f9dfdc5f49d564ab5521e99ea940aba10baae74ac327ada962
+else
+  PKG_SOURCE:=linux-armv7-filebrowser.tar.gz
+  PKG_HASH:=fcbc31922f587e5a12bd0c914ccdee5242362ecbda026fd6ca214b097b322ef8
+endif
 PKG_SOURCE_URL:=https://github.com/filebrowser/filebrowser/releases/download/v$(PKG_VERSION)/
-PKG_HASH:=8d854adca14cf8f9dfdc5f49d564ab5521e99ea940aba10baae74ac327ada962
 
 include $(INCLUDE_DIR)/package.mk
 
 define Package/filebrowser
   SECTION:=utils
   CATEGORY:=Utilities
-  TITLE:=Filebrowser — web-based file manager (arm64 prebuilt)
+  TITLE:=Filebrowser — web-based file manager (prebuilt)
+  DEPENDS:=@(aarch64||arm)
   URL:=https://github.com/filebrowser/filebrowser
 endef
 
 define Package/filebrowser/description
-  A web-based file manager. This package ships the official prebuilt
-  linux/arm64 binary (aarch64) for TYFZA1, because the Go+pnpm source
+  A web-based file manager. This package ships the official prebuilt binary
+  (linux/arm64 for TYFZA1, linux/armv7 for HL202), because the Go+pnpm source
   buildchain is not available in the OpenWrt packages feed.
 endef
 

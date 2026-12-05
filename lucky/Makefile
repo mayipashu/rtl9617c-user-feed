@@ -2,40 +2,53 @@
 #
 # Copyright (C) 2021-2025  sirpdboy  <herboy2008@gmail.com>
 #
-# Adapted for PonWRT-TYFZA1:
-#   - the TYFZA1 target is aarch64 only, so the arm64 build is the only one
-#     that ships
-#   - the binary is pinned: it is vendored in files/lucky instead of being
-#     fetched from a GitHub release, so every build carries the exact same
-#     Lucky regardless of what upstream publishes or deletes later
+# Adapted for PonWRT-TYFZA1 / HL202 (multi-arch):
+#   - aarch64 (TYFZA1): vendored 3.0.0 binary in files/lucky, untouched, so
+#     every build carries the exact same Lucky regardless of what upstream
+#     publishes or deletes later
+#   - arm / armv7 (HL202, Cortex-A7): official 3.5.0 armv7 binary, pinned by
+#     PKG_HASH (gdy666/lucky has no public v3.0.0 armv7 asset)
 #
-# Pinned payload (files/lucky):
+# aarch64 payload (files/lucky):
 #   lucky 3.0.0 · linux arm64 · go1.26.5 · built 2026-07-09 15:35:45
 #   sha256 cd1c8dc35221f787abc29795b7d49eb562734d2f401bf46a314dd9262716ed10
 #
-# To move to a newer Lucky: replace files/lucky, update PKG_VERSION and the
-# lines above.  Do not reintroduce PKG_SOURCE here -- a silent upstream swap
-# is exactly what the pin prevents.
+# arm payload (lucky_3.5.0_Linux_armv7.tar.gz):
+#   lucky 3.5.0 · linux armv7 · pinned by PKG_HASH below
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=lucky
-PKG_VERSION:=3.0.0
 PKG_RELEASE:=1
 
 PKG_LICENSE:=GPL-3.0-only
 PKG_MAINTAINER:=GDY666 <gdy666@foxmail.com>
+
+ifeq ($(ARCH),aarch64)
+  PKG_VERSION:=3.0.0
+else
+  PKG_VERSION:=3.5.0
+  PKG_SOURCE:=lucky_3.5.0_Linux_armv7.tar.gz
+  PKG_SOURCE_URL:=https://github.com/gdy666/lucky/releases/download/v3.5.0/
+  PKG_HASH:=34761465b4b88f6a3f19c2190d68ca3bf963d9d347ed0bcd2f8a46a73c31ea09
+endif
 
 # Prebuilt Go binary: stripping it serves no purpose and can only break it.
 RSTRIP:=:
 
 include $(INCLUDE_DIR)/package.mk
 
+ifeq ($(ARCH),aarch64)
+  LUCKY_BIN:=$(CURDIR)/files/lucky
+else
+  LUCKY_BIN:=$(PKG_BUILD_DIR)/lucky
+endif
+
 define Package/$(PKG_NAME)
 	SECTION:=net
 	CATEGORY:=Network
 	TITLE:=Lucky gdy
-	DEPENDS:=@aarch64
+	DEPENDS:=@(aarch64||arm)
 	URL:=https://github.com/gdy666/lucky
 endef
 
@@ -49,14 +62,19 @@ define Package/$(PKG_NAME)/conffiles
 /etc/lucky/*
 endef
 
-# Nothing to compile: the vendored binary is the payload.
+# Nothing to compile: the (vendored or fetched) prebuilt binary is the payload.
+define Build/Prepare
+	mkdir -p $(PKG_BUILD_DIR)
+	[ -z "$(PKG_SOURCE)" ] || tar -xzf $(DL_DIR)/$(PKG_SOURCE) -C $(PKG_BUILD_DIR)
+endef
+
 define Build/Compile
 	true
 endef
 
 define Package/$(PKG_NAME)/install
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) $(CURDIR)/files/lucky $(1)/usr/bin/lucky
+	$(INSTALL_BIN) $(LUCKY_BIN) $(1)/usr/bin/lucky
 	$(INSTALL_BIN) $(CURDIR)/files/luckyarch.bin $(1)/usr/bin/luckyarch
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) $(CURDIR)/files/lucky.init $(1)/etc/init.d/lucky

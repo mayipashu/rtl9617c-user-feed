@@ -11,7 +11,9 @@ ifeq ($(ARCH),mips)
 	APP_ARCH:=mips
 endif
 ifeq ($(ARCH),arm)
-	APP_ARCH:=arm
+	# OpenWrt 32-bit ARM (Cortex-A7 etc.) uses the hard-float EABI, so the
+	# armv7hf build is the correct one (armv7 is soft-float and won't match).
+	APP_ARCH:=armv7hf
 endif
 ifeq ($(BOARD),kirkwood)
 	APP_ARCH:=arm
