@@ -11,9 +11,10 @@ ifeq ($(ARCH),mips)
 	APP_ARCH:=mips
 endif
 ifeq ($(ARCH),arm)
-	# OpenWrt 32-bit ARM (Cortex-A7 etc.) uses the hard-float EABI, so the
-	# armv7hf build is the correct one (armv7 is soft-float and won't match).
-	APP_ARCH:=armv7hf
+	# HL202/EN7523 userland is -msoft-float and the CPU has no VFP/NEON, so
+	# use the arm-unknown-linux-musleabi build (linux-arm = ARMv5TE soft-float).
+	# armv7/armv7hf emit VFP instructions and crash with SIGILL on this SoC.
+	APP_ARCH:=arm
 endif
 ifeq ($(BOARD),kirkwood)
 	APP_ARCH:=arm

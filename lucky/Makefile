@@ -6,15 +6,16 @@
 #   - aarch64 (TYFZA1): vendored 3.0.0 binary in files/lucky, untouched, so
 #     every build carries the exact same Lucky regardless of what upstream
 #     publishes or deletes later
-#   - arm / armv7 (HL202, Cortex-A7): official 3.5.0 armv7 binary, pinned by
-#     PKG_HASH (gdy666/lucky has no public v3.0.0 armv7 asset)
+#   - arm (HL202): official 3.5.0 armv5 binary (soft-float, no VFP), pinned by
+#     PKG_HASH. HL202's EN7523 userland is -msoft-float, so armv7/armv7hf
+#     builds (which emit VFP/NEON) crash with SIGILL.
 #
 # aarch64 payload (files/lucky):
 #   lucky 3.0.0 · linux arm64 · go1.26.5 · built 2026-07-09 15:35:45
 #   sha256 cd1c8dc35221f787abc29795b7d49eb562734d2f401bf46a314dd9262716ed10
 #
-# arm payload (lucky_3.5.0_Linux_armv7.tar.gz):
-#   lucky 3.5.0 · linux armv7 · pinned by PKG_HASH below
+# arm payload (lucky_3.5.0_Linux_armv5.tar.gz):
+#   lucky 3.5.0 · linux armv5 (EABI soft-float) · pinned by PKG_HASH below
 
 include $(TOPDIR)/rules.mk
 
@@ -28,9 +29,9 @@ ifeq ($(ARCH),aarch64)
   PKG_VERSION:=3.0.0
 else
   PKG_VERSION:=3.5.0
-  PKG_SOURCE:=lucky_3.5.0_Linux_armv7.tar.gz
+  PKG_SOURCE:=lucky_3.5.0_Linux_armv5.tar.gz
   PKG_SOURCE_URL:=https://github.com/gdy666/lucky/releases/download/v3.5.0/
-  PKG_HASH:=34761465b4b88f6a3f19c2190d68ca3bf963d9d347ed0bcd2f8a46a73c31ea09
+  PKG_HASH:=632544cd1a809af4f6f6c269b036a579affc2191fdc2386ea49bc43dc8671319
 endif
 
 # Prebuilt Go binary: stripping it serves no purpose and can only break it.
