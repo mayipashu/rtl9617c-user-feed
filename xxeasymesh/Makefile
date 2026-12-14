@@ -40,7 +40,12 @@ define Package/$(PKG_NAME)
 	CATEGORY:=Network
 	TITLE:=XxEasyMesh 1905.1 / EasyMesh controller + agent daemon
 	URL:=https://github.com/mayipashu/tyfza1-immortalwrt
-	DEPENDS:=@aarch64 +nftables
+	# Only the aarch64 payload exists.  No libc/lib deps: the daemon is a
+	# static Go binary.  `nft` (used by the optional nft_guard) comes from
+	# firewall4, which every ImmortalWrt image already carries, so it is not
+	# declared here — a wrong package name would break the whole build, and
+	# the init script tolerates a missing nft.
+	DEPENDS:=@aarch64
 endef
 
 define Package/$(PKG_NAME)/description
