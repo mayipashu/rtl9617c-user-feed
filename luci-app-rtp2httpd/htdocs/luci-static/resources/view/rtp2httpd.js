@@ -876,7 +876,7 @@ return view.extend({
       )
     );
     o.placeholder = "ffmpeg";
-    o.depends({ use_config_file: "0", video_snapshot: "1" });
+    o.depends({ use_config_file: "0" });
 
     o = s.taboption(
       "advanced",
@@ -884,11 +884,11 @@ return view.extend({
       "ffmpeg_args",
       _("FFmpeg Arguments"),
       _(
-        "Additional FFmpeg arguments for snapshot generation. Common options: -hwaccel none, -hwaccel auto, -hwaccel vaapi (for Intel GPU)"
+        "Additional FFmpeg arguments for snapshot generation and replay MP4 downloads. Common options: -hwaccel none, -hwaccel auto, -hwaccel vaapi (for Intel GPU)"
       )
     );
     o.placeholder = "-hwaccel none";
-    o.depends({ use_config_file: "0", video_snapshot: "1" });
+    o.depends({ use_config_file: "0" });
 
     return m.render();
   },

@@ -13,12 +13,13 @@ PKG_LICENSE_FILES:=LICENSE
 #     /http/ proxy so an HTTPS player page is not blocked by mixed-content
 #     rules when an icon host redirects to plain HTTP
 #   - that flag enabled by default in the OpenWrt init script and LuCI
-# 687c125c is the tip of the fork's main branch (two commits past the
-# 3.17.2 tag upstream, which the fork does not move).
-PKG_SOURCE_REF:=687c125c
+#   - catch-up MP4 download: EPG download button + /download.mp4 FFmpeg remux
+# ef03e113 is the feature/replay-mp4-download branch (PR #3), based on the
+# fork's main tip 687c125c (two commits past the 3.17.2 tag upstream).
+PKG_SOURCE_REF:=ef03e113
 PKG_SOURCE:=rtp2httpd-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/mayipashu/rtp2httpd/tar.gz/$(PKG_SOURCE_REF)?
-PKG_HASH:=5fa17635accd68f9502d92dd8d00dee930e5e72e2597f03ed31141d07d082a2e
+PKG_HASH:=6099d9ff02065c0a9937bccf8ee4ebf812b52d15460744d9858f234467cab779
 
 # codeload commit archives extract into <repo>-<ref>/ while OpenWrt's default
 # unpack (TAR_OPTIONS=-xf -) keeps that top-level directory.  Point the build
@@ -74,6 +75,7 @@ RTP2HTTPD_SOURCES := \
 	src/http_proxy_rewrite.c \
 	src/stun.c \
 	src/snapshot.c \
+	src/download.c \
 	src/timezone.c \
 	src/status.c \
 	src/connection.c \
