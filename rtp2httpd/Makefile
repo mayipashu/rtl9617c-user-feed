@@ -14,12 +14,12 @@ PKG_LICENSE_FILES:=LICENSE
 #     rules when an icon host redirects to plain HTTP
 #   - that flag enabled by default in the OpenWrt init script and LuCI
 #   - catch-up MP4 download: EPG download button + /download.mp4 FFmpeg remux
-# a7b234e8 is the feature/replay-mp4-download branch (PR #3), based on the
+# 09009e77 is the feature/replay-mp4-download branch (PR #3), based on the
 # fork's main tip 687c125c (two commits past the 3.17.2 tag upstream).
-PKG_SOURCE_REF:=a7b234e8
+PKG_SOURCE_REF:=09009e77
 PKG_SOURCE:=rtp2httpd-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/mayipashu/rtp2httpd/tar.gz/$(PKG_SOURCE_REF)?
-PKG_HASH:=79fe2aafdcdd02a2a67677ec66387b7cb3e61485b5394da1010aeff463e9c9f4
+PKG_HASH:=854fdbf69377f3f671d56788dbdb503448a197316242cd590ce5475da7491158
 
 # codeload commit archives extract into <repo>-<ref>/ while OpenWrt's default
 # unpack (TAR_OPTIONS=-xf -) keeps that top-level directory.  Point the build
